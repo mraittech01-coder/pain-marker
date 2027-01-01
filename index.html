@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pain marker</title>
+<meta name="claude:search" content="A 3D human body that people tap to show where it hurts. Each tap leaves a red spot with an intensity from 1 to 10, a pain type and a note, and the page builds a body map report to show a doctor. Teal stage with a rotating figure, large buttons, body settings for sex, age, height and weight. Also called a pain map, body chart or pain diagram.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d5a5e">
+</head>
+<body>
+<main id="app" data-tab="pain">
+  <section class="stage" aria-label="3D body">
+    <canvas id="body" tabindex="0" aria-label="3D body. Tap where it hurts. Drag to turn, pinch or scroll to zoom."></canvas>
+    <div id="pins"></div>
+    <h1>Where does it hurt?</h1>
+    <p id="hint">Loading the body…</p>
+    <span class="edge" id="edgeA" aria-hidden="true"></span>
+    <span class="edge" id="edgeB" aria-hidden="true"></span>
+    <div class="moves" role="group" aria-label="Zoom and move">
+      <button data-zoom="0.72" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button data-zoom="1.38" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+      <button data-pan="1" aria-label="Look higher"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button>
+      <button data-pan="-1" aria-label="Look lower"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
+    </div>
+    <div class="views" role="group" aria-label="Turn the body">
+      <button data-view="front">Front</button><button data-view="back">Back</button><button data-view="left">Left</button><button data-view="right">Right</button>
+    </div>
+  </section>
+
+  <div class="tabs" role="group" aria-label="Panels">
+    <button data-tab="pain" aria-pressed="true">Pain points</button>
+    <button data-tab="settings" aria-pressed="false">Body</button>
+  </div>
+
+  <section class="settings panel" aria-label="Body settings">
+    <h2>Body</h2>
+    <fieldset><legend>Sex</legend><div class="choice two" id="sex"></div></fieldset>
+    <fieldset><legend>Age</legend><div class="choice two" id="age"></div></fieldset>
+    <div class="measure">
+      <label for="cm">Height</label><output id="cmOut" for="cm"></output>
+      <button id="cmUnit"></button>
+      <input type="range" id="cm" step="1">
+    </div>
+    <div class="measure">
+      <label for="kg">Weight</label><output id="kgOut" for="kg"></output>
+      <button id="kgUnit"></button>
+      <input type="range" id="kg" step="0.5">
+    </div>
+    <fieldset><legend>Build</legend><div class="choice three" id="build"></div></fieldset>
+  </section>
+
+  <section class="pain panel" aria-label="Pain points">
+    <div class="bar">
+      <h2 id="count">Pain points</h2>
+      <button id="undo">Undo</button>
+      <button id="clear">Clear all</button>
+    </div>
+    <p id="empty">Tap the body where it hurts. The spot turns red, and you can say how it feels here.</p>
+    <ol id="list"></ol>
+    <label class="note" for="note">Note for the doctor
+      <textarea id="note" rows="3" maxlength="1500" placeholder="When it started, what makes it worse"></textarea>
+    </label>
+    <div class="finish">
+      <button id="open" class="primary">Show the doctor</button>
+      <p>Saved only on this device.</p>
+    </div>
+  </section>
+</main>
+
+<dialog id="report" aria-labelledby="reportTitle">
+  <div class="bar">
+    <h2 id="reportTitle">For the doctor</h2>
+    <button id="close">Close</button>
+  </div>
+  <div id="pages"></div>
+  <div class="actions">
+    <p id="saved" role="status"></p>
+    <button id="png">Save image</button>
+    <button id="pdf">Save PDF</button>
+    <button id="share" class="primary" hidden>Share</button>
+  </div>
+</dialog>
+<div id="live" class="hidden" role="status"></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
