@@ -4,7 +4,7 @@ Tap a 3D body where it hurts, describe the pain, and show the doctor a clear rep
 
 ![Pain Marker with a marked spot on the lower back](docs/screenshot.png)
 
-**[Try the demo](https://mraittech01-coder.github.io/pain-marker/)**
+**[Try the demo](https://pain-marker.vercel.app/)**
 
 - Mark several spots, each with an intensity from 1 to 10, pain types and a note
 - Turn, zoom and move the body, and mark any side
