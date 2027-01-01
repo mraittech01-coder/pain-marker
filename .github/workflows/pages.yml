@@ -4,8 +4,14 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # If Pages is set to "Deploy from a branch", GitHub publishes the raw source on each push; put the built app back.
+  workflow_run:
+    workflows: [pages-build-deployment]
+    types: [completed]
 permissions:
   contents: read
+concurrency:
+  group: pages-${{ github.ref }}
 jobs:
   build:
     runs-on: ubuntu-latest
